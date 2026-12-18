@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASSIFIED // Lalandia Uge 9</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at top, #0f172a 0%, #020617 70%);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header { text-align: center; }
+    .kicker {
+      margin: 0 0 4px;
+      font-family: monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #00f2fe;
+    }
+    h1 { margin: 0; font-size: 28px; font-weight: 900; color: #fff; }
+    .sub { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #reward-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      cursor: crosshair;
+      transition: opacity 0.5s ease;
+    }
+    .card-foot {
+      padding: 10px 16px;
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    #status { font-family: monospace; color: #94a3b8; }
+    #reveal-btn {
+      background: none;
+      border: 0;
+      color: #00f2fe;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .panel {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-family: monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .cd-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+    .cd-num { font-family: monospace; font-size: 20px; font-weight: 700; }
+    #cd-days { color: #00f2fe; }
+    .cd-lbl { font-size: 10px; text-transform: uppercase; color: #64748b; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row input:checked + span {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    footer {
+      text-align: center;
+      font-family: monospace;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="kicker">● Classified Mission // Uge 9</p>
+      <h1>VIP-KORT TIL LUCAS</h1>
+      <p class="sub">Skrab feltet herunder for at afsløre missionen</p>
+    </header>
+
+    <section class="card">
+      <div class="scratch-box">
+        <img id="reward-img" src="./lalandia.jpg" alt="Lalandia uge 9" />
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <div class="card-foot">
+        <span id="status">Skrab med finger eller mus</span>
+        <button id="reveal-btn" type="button">Afslør</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Nedtælling til afgang (Uge 9)</h2>
+      <div class="grid-4">
+        <div class="cd-box"><div id="cd-days" class="cd-num">00</div><div class="cd-lbl">Dage</div></div>
+        <div class="cd-box"><div id="cd-hours" class="cd-num">00</div><div class="cd-lbl">Timer</div></div>
+        <div class="cd-box"><div id="cd-mins" class="cd-num">00</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-box"><div id="cd-secs" class="cd-num">00</div><div class="cd-lbl">Sek</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Din pakkeliste</h2>
+      <label class="check-row"><input type="checkbox" /><span>Badetøj (vigtigst!)</span></label>
+      <label class="check-row"><input type="checkbox" /><span>Lommepenge</span></label>
+    </section>
+
+    <footer>Vi ses i Lalandia, Lucas!</footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d');
+    const statusEl = document.getElementById('status');
+    const revealBtn = document.getElementById('reveal-btn');
+    let drawing = false;
+    let revealed = false;
+
+    function drawCover() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      canvas.width = r.width;
+      canvas.height = r.height;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+      ctx.fillStyle = '#00f2fe';
+      ctx.font = 'bold 15px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('SKRAB HER FOR AT AFSLØRE', canvas.width / 2, canvas.height / 2 - 4);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Brug fingeren eller musen', canvas.width / 2, canvas.height / 2 + 18);
+    }
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      canvas.style.opacity = '0';
+      canvas.style.pointerEvents = 'none';
+      statusEl.textContent = 'Mission afsløret!';
+      statusEl.style.color = '#00f2fe';
+    }
+
+    function scratch(e) {
+      if (!drawing || revealed) return;
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
+    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('mousemove', scratch);
+
+    canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
+    window.addEventListener('touchend', () => { drawing = false; });
+    canvas.addEventListener('touchmove', scratch, { passive: false });
+
+    revealBtn.addEventListener('click', reveal);
+    window.addEventListener('load', drawCover);
+
+    const target = new Date('2027-03-01T00:00:00').getTime();
+    function tick() {
+      const d = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((d / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((d / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((d / 1000) % 60)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
